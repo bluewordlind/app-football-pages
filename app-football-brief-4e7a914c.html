@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>足彩 · 站点介绍与可信说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1f2e3a;
+      line-height: 1.7;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrapper {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    /* 网格卡片背景装饰 – 微妙的网格纹理 */
+    .content-grid {
+      background-image:
+        linear-gradient(rgba(0, 140, 130, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 140, 130, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: -1px -1px;
+      padding: 1.8rem 1.8rem 2.4rem;
+      border-radius: 2rem;
+      background-color: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 80, 75, 0.07), 0 4px 12px rgba(0, 50, 45, 0.04);
+      border: 1px solid rgba(0, 150, 140, 0.12);
+      transition: box-shadow 0.2s ease;
+    }
+
+    /* 蓝绿色点缀 — 小心使用 */
+    .accent-line {
+      width: 3.2rem;
+      height: 4px;
+      background: linear-gradient(90deg, #00887a, #00a396);
+      border-radius: 6px;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      color: #0b302c;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #3d5a5a;
+      background: #e9f3f0;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 2rem;
+      font-weight: 460;
+      border: 1px solid rgba(0, 130, 120, 0.15);
+    }
+
+    .intro {
+      font-size: 1.1rem;
+      background: #f0f7f5;
+      padding: 1.2rem 1.4rem;
+      border-radius: 1.2rem;
+      border-left: 5px solid #00887a;
+      margin: 1.8rem 0 1.2rem;
+      color: #15322e;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+
+    .pull-quote {
+      background: #eef5f2;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.6rem;
+      font-style: italic;
+      color: #1d4942;
+      margin: 1.8rem 0;
+      border: 1px solid #c7ded9;
+      box-shadow: inset 0 1px 4px rgba(0,90,85,0.04);
+      position: relative;
+    }
+
+    .pull-quote::before {
+      content: "“";
+      font-size: 3rem;
+      line-height: 0.8;
+      color: #00887a;
+      opacity: 0.3;
+      position: absolute;
+      top: 0.2rem;
+      left: 0.6rem;
+      font-family: serif;
+    }
+
+    .pull-quote p {
+      margin: 0;
+      padding-left: 0.8rem;
+    }
+
+    .faq-summary {
+      background: #f2faf8;
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.6rem;
+      margin: 2rem 0 1.6rem;
+      border: 1px solid rgba(0, 128, 119, 0.2);
+    }
+
+    .faq-summary h3 {
+      font-size: 1.1rem;
+      font-weight: 570;
+      color: #004f49;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .faq-summary h3::before {
+      content: "▹";
+      color: #00887a;
+      font-size: 1.3rem;
+    }
+
+    .faq-summary p {
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+    }
+
+    .faq-item {
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed #b6d2cc;
+    }
+
+    .faq-item strong {
+      color: #005f56;
+      font-weight: 550;
+    }
+
+    .site-link-wrapper {
+      background: #e0f0eb;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    a {
+      color: #006b60;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: border 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      color: #004b42;
+      border-bottom-color: #00887a;
+    }
+
+    .site-link-wrapper a {
+      font-weight: 560;
+      font-size: 1.04rem;
+      border-bottom: none;
+      background: #ffffffbb;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      box-shadow: 0 1px 4px rgba(0,80,70,0.08);
+    }
+
+    .site-link-wrapper a:hover {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,100,90,0.12);
+    }
+
+    .closing-note {
+      margin-top: 2rem;
+      font-size: 0.96rem;
+      color: #3d605a;
+      background: #ecf6f2;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      text-align: center;
+      border: 1px solid #cce2db;
+    }
+
+    /* 响应式 */
+    @media (max-width: 540px) {
+      body {
+        padding: 1rem 0.6rem;
+      }
+      .content-grid {
+        padding: 1.2rem 1rem 1.8rem;
+        border-radius: 1.6rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .intro {
+        font-size: 1rem;
+        padding: 1rem;
+      }
+      .pull-quote {
+        padding: 1rem 1.2rem;
+      }
+      .faq-summary {
+        padding: 1rem 1.2rem;
+      }
+      .site-link-wrapper {
+        padding: 0.6rem 1rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      .subhead {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="content-grid">
+      <!-- 装饰线 -->
+      <div class="accent-line"></div>
+
+      <h1>站点与可信说明</h1>
+      <div class="subhead">慢慢了解，总比匆忙相信好</div>
+
+      <!-- 导语 / 文章引言 -->
+      <div class="intro">
+        这不是一篇推销文案，而是一份关于 <strong>app-football-lottery.com</strong> 的背景说明。我们更愿意用平实的语言，告诉你这个站点是什么、它尝试做什么，以及你可以如何考虑是否使用它。
+      </div>
+
+      <!-- 正文第一段：站点介绍 -->
+      <p>
+        app-football-lottery.com 是一个围绕赛事竞猜信息整理的站点，关注足球赛事与相关数据分析。站内内容偏向基础参考，比如赛前趋势、赔率变动摘要、球队近况归类——不制造“必胜预测”，也不贩卖焦虑。如果你对 <a href="https://app-football-lottery.com">足彩</a> 感兴趣，这里或许能提供一些安静的阅读角落。
+      </p>
+
+      <!-- 正文第二段：可信角度 -->
+      <p>
+        运营这个站点的人并不声称自己是专家。他们只是整理了公开数据，并用相对克制的语气写成短篇笔记。每一篇分析都会注明数据来源或截取时段，方便读者自己判断。可信不是一句口号，而是体现在每一次不夸大的措辞里。
+      </p>
+
+      <!-- 引用 / 提示块（叙述感） -->
+      <div class="pull-quote">
+        <p>
+          有人问，为什么不做成社区或论坛？因为安静地写，有时候比热闹地吵更有价值。一条清晰的笔记，胜过十个闪烁的弹窗。
+        </p>
+      </div>
+
+      <!-- 正文第三段：特点 / 内容场景 -->
+      <p>
+        站内常见的文章类型包括：一周赛事看点、历史交锋数据回顾、以及某种玩法逻辑的简单拆解。没有倒计时弹窗，没有红单吹捧。对于那些想先观察、再慢慢下判断的读者来说，这种节奏可能更舒服。站点的更新并不密集，但每篇都有明确的主题。
+      </p>
+
+      <!-- FAQ 摘要（非完整FAQ，轻量化） -->
+      <div class="faq-summary">
+        <h3>常见疑问速览</h3>
+        <p><strong>这个站和彩票平台是一回事吗？</strong> 不是。它是一个信息类站点，不直接提供投注通道，也不托管任何交易功能。</p>
+        <div class="faq-item">
+          <strong>内容时效性如何？</strong> 通常文章会标注参考日期，过期的分析会归档或加注提醒。建议以最新发布为准。
+        </div>
+        <div class="faq-item">
+          <strong>是否需要注册？</strong> 完全不需要。阅读所有文章都不需要账号或付费。
+        </div>
+      </div>
+
+      <!-- 链接 + 自然嵌入句子 -->
+      <div class="site-link-wrapper">
+        <span>→ 想亲自看看？你可以直接去 <a href="https://app-football-lottery.com">足彩</a> 这个站点，花十分钟翻两篇文章，比任何描述都真实。</span>
+      </div>
+
+      <!-- 收尾访问句 / 叙述感结束 -->
+      <p style="margin-top: 0.6rem;">
+        网站没有客服弹窗，不收集私人信息，也没有催促你“立即行动”的按钮。它就放在那里，像一本放在桌上的旧笔记本，翻开或者合上，全由你。
+      </p>
+
+      <div class="closing-note">
+        读到这里的你，也许已经比昨天多知道了一点点。那就够了。
+      </div>
+
+      <!-- 极简页脚占位（仅风格，无实质链接） -->
+      <div style="margin-top: 2rem; font-size: 0.75rem; color: #7e9a95; text-align: center; border-top: 1px solid #d8eae5; padding-top: 1rem; letter-spacing: 0.02em;">
+        <span>app-football-lottery.com · 安静说明</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
